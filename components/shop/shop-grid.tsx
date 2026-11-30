@@ -42,8 +42,9 @@ export function ShopGrid() {
 
   if (!products || products.length === 0) return null;
 
+  // Small top margin: the listing photos carry their own around each print.
   return (
-    <ul className="mt-24 grid gap-8 md:grid-cols-3">
+    <ul className="mt-8 grid gap-8 md:grid-cols-3">
       {sortByCategory(products).map((product) => {
         const buyable = isBuyable(product);
         const soldOut = isSoldOut(product);
