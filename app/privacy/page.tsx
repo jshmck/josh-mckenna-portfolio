@@ -18,9 +18,8 @@ export const metadata: Metadata = pageMeta({
  * 2026-09-06 when Vercel Web Analytics went live (issue #8) — it's
  * cookieless and anonymous, which is why the Cookies section points
  * back at Device & Usage instead of listing analytics cookies.
- * Shop/cookies sections describe what
- * will be true once Shop launches via Big Cartel (see DESIGN.md); update
- * once the shop is actually wired in. Order/sharing sections name Big
+ * Shop/cookies sections describe the Big
+ * Cartel shop (see DESIGN.md). Order/sharing sections name Big
  * Cartel and its payment processor separately (checked against Hattie's
  * live policy 2026-09-07, which names Shopify for payments specifically)
  * since payment details flow through whichever processor is connected,
@@ -44,7 +43,7 @@ export default function PrivacyPage() {
             Privacy Policy.
           </h1>
           <p className="font-body mt-2 text-[12px] text-ink-muted">
-            Last updated: 6 September 2026
+            Last updated: 30 November 2026
           </p>
 
           <p className="font-body mt-8 text-[13px] leading-relaxed text-ink">
@@ -70,12 +69,11 @@ export default function PrivacyPage() {
                 join the shop waitlist, we collect your email address.
               </p>
               <p className={P}>
-                <span className={H3}>Order information.</span> Once the
-                shop is live, if you purchase a print, we — through our
-                shop platform, Big Cartel, and its connected payment
-                processor — collect your name, billing and shipping
-                address, email address, and payment information, in order
-                to fulfil your order.
+                <span className={H3}>Order information.</span> If you
+                purchase a print, we — through our shop platform, Big
+                Cartel, and its connected payment processor — collect your
+                name, billing and shipping address, email address, and
+                payment information, in order to fulfil your order.
               </p>
               <p className={P}>
                 <span className={H3}>Device and usage information.</span>{" "}
@@ -112,9 +110,10 @@ export default function PrivacyPage() {
               </p>
               <ul className="font-body mt-3 list-disc space-y-2 pl-5 text-[13px] leading-relaxed text-ink">
                 <li>Resend, which delivers contact and waitlist messages;</li>
+                <li>Big Cartel, which processes shop orders;</li>
                 <li>
-                  Big Cartel, which processes and fulfils shop orders once
-                  the shop is live;
+                  Our print partner, which receives your name and delivery
+                  address to print and send your order;
                 </li>
                 <li>
                   Big Cartel&rsquo;s connected payment processor, which
@@ -179,11 +178,10 @@ export default function PrivacyPage() {
             <div>
               <h2 className={H2}>6. Cookies</h2>
               <p className={P}>
-                <span className={H3}>Necessary cookies.</span> Once the
-                shop is live, Big Cartel sets cookies that are required for
-                the shop to function — for example, to keep items in your
-                cart and to keep you signed in during checkout. These
-                cannot be switched off.
+                <span className={H3}>Necessary cookies.</span> Big Cartel
+                sets cookies that are required for the shop to function —
+                for example, to keep items in your cart and to keep you
+                signed in during checkout. These cannot be switched off.
               </p>
               <p className={P}>
                 <span className={H3}>Analytics.</span> Our analytics

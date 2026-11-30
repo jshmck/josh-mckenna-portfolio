@@ -18,9 +18,8 @@ export const metadata: Metadata = pageMeta({
  * Shopify-generated terms on hattiestewart.com/policies/terms-of-service
  * — but Hattie's page has no commission section at all, since her site
  * is print-shop only. Every sentence describes this site's own setup,
- * not copied from hers. Store-terms content describes what will be
- * true once Shop actually launches (commerce channel is still an open
- * decision, see DESIGN.md). Not reviewed by a solicitor — see GH #5
+ * not copied from hers. Store-terms content describes the Big Cartel
+ * shop (see DESIGN.md). Not reviewed by a solicitor — see GH #5
  * and #6. Same plain, undecorated Helvetica Neue treatment as
  * /privacy (bold headings, regular body, small type scale).
  */
@@ -38,7 +37,7 @@ export default function TermsPage() {
             Terms of Service.
           </h1>
           <p className="font-body mt-2 text-[12px] text-ink-muted">
-            Last updated: [date to be confirmed at launch]
+            Last updated: 30 November 2026
           </p>
 
           <p className="font-body mt-8 text-[13px] leading-relaxed text-ink">
@@ -107,8 +106,8 @@ export default function TermsPage() {
             <div>
               <h2 className={H2}>3. Online store</h2>
               <p className={P}>
-                Once the shop is live, purchases are processed through
-                our shop platform, Big Cartel. We reserve the right to
+                Purchases are processed through our shop platform, Big
+                Cartel. We reserve the right to
                 refuse or limit any order, including orders that appear
                 to be placed by resellers, and to limit quantities
                 available per person, household, or order.
