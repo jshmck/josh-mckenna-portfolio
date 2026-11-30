@@ -1019,8 +1019,10 @@ export function Nav() {
             </ul>
           </div>
 
-          {/* Cart circle removed with the Shop (archived). An empty cell keeps
-              the grid symmetrical so the centre pill stays centred. */}
+          {/* No Cart circle (it went when the Shop was archived and wasn't
+              restored when /shop came back — checkout is on Big Cartel). An
+              empty cell keeps the grid symmetrical so the centre pill stays
+              centred. */}
           <div aria-hidden="true" />
         </nav>
       </header>
