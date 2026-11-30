@@ -37,6 +37,14 @@ export default function ShopPage() {
               Prints, stickers and other small things{" "}
               <InlineIcon name="brush" />
             </h1>
+            {/* Christmas 2026 only: Dot to Dot's print-only ordering
+                deadlines (UK and US 14 December, EU 11 December). Static
+                copy rather than a date check, so nothing time-dependent
+                renders. Delete this paragraph after 14 December. */}
+            <p className="type-lede mt-5 text-ink-muted">
+              Want it for Christmas? Order by 14&nbsp;December for the UK and
+              US, or 11&nbsp;December for the EU.
+            </p>
           </Reveal>
         </div>
 
