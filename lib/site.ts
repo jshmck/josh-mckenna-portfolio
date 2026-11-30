@@ -59,10 +59,13 @@ export const siteConfig = {
    Work and Info rather than next to Home/Work specifically because that
    pair merges on scroll (see nav.tsx's MERGE_ENTER/EXIT — Home flows into
    Work with no click), so Shop sits in the one slot that doesn't split
-   that pairing. Cart stays alone on the far right. INFO points at /about
-   — the "info" label, same page. */
+   that pairing. The Cart circle on the far right went when the Shop was
+   archived and hasn't come back with it: checkout happens on Big Cartel,
+   so there's no on-site cart to point at. INFO points at /about — the
+   "info" label, same page. */
 export const navLinks: NavLink[] = [
   { label: "Work", href: "/work" },
+  { label: "Shop", href: "/shop" },
   { label: "Info", href: "/info" },
   { label: "Contact", href: "/contact" },
 ];

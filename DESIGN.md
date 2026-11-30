@@ -104,10 +104,15 @@ To add real artwork: drop the file in `public/`, set `src` on the image object i
 | Decision              | Where it bites                                                          |
 | --------------------- | ----------------------------------------------------------------------- |
 | **Display typeface**  | Waldeck is on trial weights — resolve the licence before launch.         |
-| **Commerce channel**  | Shopify vs Stripe vs print-on-demand. Restructures `/shop` entirely.     |
 | **Form backend**      | Both forms send via Resend (needs `RESEND_API_KEY`; contact uses a sandbox sender until the domain is verified, waitlist needs `RESEND_AUDIENCE_ID` for its contacts audience). Both have a honeypot field. |
 | **Josh's city**       | `siteConfig.location` says London; the wireframe says `[CITY]`.          |
 | **Real copy**         | Project write-ups are placeholder prose in Josh's voice, not his words.  |
+
+**Resolved: commerce channel is Big Cartel** (`joshmckenna.bigcartel.com`).
+`/shop` shows the store's live catalogue, fetched client-side from Big Cartel's
+public API (`lib/shop.ts`); checkout happens on Big Cartel. Products, prices
+and stock are managed there, not in the code. Prints are giclée on cotton
+paper, printed and shipped in tubes by the printer.
 | **Terms page**        | Footer links `/terms`, which doesn't exist yet.                         |
 
 None of these are blocking a review — all of them are blocking a launch.
