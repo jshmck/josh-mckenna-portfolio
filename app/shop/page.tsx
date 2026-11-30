@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMeta({
   path: "/shop",
   title: "Shop",
   description:
-    "Prints, stickers and other small things.",
+    "Giclée prints by Josh McKenna, in A3 and A2.",
 });
 
 /**
@@ -34,8 +34,7 @@ export default function ShopPage() {
           {/* Same fade + rise as Info's intro paragraph. */}
           <Reveal>
             <h1 className="type-heading text-ink">
-              Prints, stickers and other small things{" "}
-              <InlineIcon name="brush" />
+              Prints <InlineIcon name="brush" />
             </h1>
             {/* Christmas 2026 only: Dot to Dot's print-only ordering
                 deadlines (UK and US 14 December, EU 11 December). Static
