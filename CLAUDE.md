@@ -101,9 +101,11 @@ components/
   contact/  enquiry-form · contact-content        (shared body, embedded by
                                                      both /contact and Info
                                                      — see below)
-  shop/     waitlist-form
+  shop/     shop-grid · waitlist-form      (waitlist-form isn't rendered while
+                                                     the shop is open)
 lib/
   site.ts       nav links, contact details, footer — single source for chrome
+  shop.ts       Big Cartel product fetch + price/stock helpers
   projects.ts   typed project content + access helpers
   about.ts      clients, press quotes, talks & features, sequence captions
 ```
@@ -194,6 +196,6 @@ the two things that go wrong silently.
 
 ## Open decisions
 
-Tracked in [DESIGN.md](DESIGN.md) — the display typeface licence, the commerce
-channel, the form backend, and Josh's city. Don't resolve these silently; each
-one changes real code.
+Tracked in [DESIGN.md](DESIGN.md) — the display typeface licence, the form
+backend, and Josh's city. Don't resolve these silently; each one changes real
+code. (The commerce channel is settled: Big Cartel.)

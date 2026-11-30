@@ -24,7 +24,7 @@ Every page, layout and animation is built and working:
 | **Project page** | One per project — big title, images, your write-up, credits |
 | **About** | The scroll sequence where an illustration comes apart, your timeline, client list |
 | **Contact** | Commission enquiry form |
-| **Shop** | Placeholder for now — waitlist only |
+| **Shop** | Live product grid pulled from Big Cartel; checkout happens on Big Cartel |
 
 ## What isn't
 
