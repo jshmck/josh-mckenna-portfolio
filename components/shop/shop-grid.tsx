@@ -44,7 +44,7 @@ export function ShopGrid() {
 
   // Small top margin: the listing photos carry their own around each print.
   return (
-    <ul className="mt-8 grid gap-8 md:grid-cols-3">
+    <ul className="mt-8 grid gap-x-2 gap-y-6 md:grid-cols-2 lg:grid-cols-4">
       {sortByCategory(products).map((product) => {
         const buyable = isBuyable(product);
         const soldOut = isSoldOut(product);
@@ -60,7 +60,7 @@ export function ShopGrid() {
                   alt: product.name,
                   src: image?.url,
                 }}
-                sizes="(max-width: 768px) 100vw, 33vw"
+                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 25vw"
                 className={!buyable ? "opacity-40" : undefined}
               />
               {status && (
@@ -78,7 +78,11 @@ export function ShopGrid() {
                 </span>
               )}
             </div>
-            <div className="mt-3 flex items-baseline justify-between gap-4">
+            {/* The listing photos share the page colour, so the caption
+                lines up with the print inside them, not with the card:
+                19% is the photo's side margin, and the pull upwards takes
+                back most of its bottom margin. Both scale with card width. */}
+            <div className="relative -mt-[12%] flex flex-col gap-1 px-[19%]">
               <p className="font-body text-[15px] font-medium text-ink">
                 {product.name}
               </p>
