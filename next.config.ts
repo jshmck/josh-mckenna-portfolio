@@ -58,6 +58,12 @@ const nextConfig: NextConfig = {
         source: "/meta",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
       },
+      // And Hot Wheels'. No PDFs under it (the CV and cover letter are
+      // LEGO-specific), so unlike /lego there's no file rule.
+      {
+        source: "/wheels",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
       {
         source:
           "/:dir(work|about|illustrations|logos)/:path*.:ext(mp4|webp|jpg|jpeg|png|svg|avif)",
@@ -108,7 +114,7 @@ const nextConfig: NextConfig = {
   // itself never touches the filesystem.
   //
   // The private application pages are the same story, second round: each of
-  // /koto, /carwow, /monzo and /lego measures stills with sharp (lib/koto-
+  // /koto, /carwow, /monzo, /lego and /wheels measures stills with sharp (lib/koto-
   // lightbox.ts) by reading them from public/ at build time, and each was
   // tracing the whole ~202MB of public/ into its function. They prerender
   // static too, so none of it is needed at runtime.
@@ -120,6 +126,7 @@ const nextConfig: NextConfig = {
     "app/monzo/page": ["./public/**"],
     "app/lego/page": ["./public/**"],
     "app/meta/page": ["./public/**"],
+    "app/wheels/page": ["./public/**"],
   },
 };
 
