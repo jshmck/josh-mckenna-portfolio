@@ -30,17 +30,17 @@ import { siteConfig } from "@/lib/site";
  * and an X-Robots-Tag header in next.config.ts), not in the sitemap. A static
  * site has no auth, so this is "unlisted", not "secret".
  *
- * A clone of /lego (same projects, same order, same building blocks), with
- * the application-specific parts changed: its own CV and cover letter in
+ * A clone of /lego (same projects, same building blocks), with the
+ * application-specific parts changed: its own CV and cover letter in
  * public/wheels/ (the /lego ones can't be shared from here: the CV's header
  * names joshmckenna.com/lego and the letter is addressed to LEGO), and no
  * "open to relocation". The intro also differs: it talks cars first and
- * points at the 911 Dakar (which opens the projects) where /lego's names LA
- * Pride, the way the two audiences read.
+ * points at the 911 Dakar where /lego's names LA Pride, the way the two
+ * audiences read.
  *
- * Order, as on /lego: the 911 Dakar as the 1980 Paris–Dakar Iltis (three
- * wide renders in one row), then the two paid, lead-role pieces back to back
- * (the 505 Touring launch, then the LA Pride campaign), then
+ * Order: the 505 Touring launch leads (the Dakar was first, as on /lego,
+ * until it was swapped), then the 911 Dakar as the 1980 Paris–Dakar Iltis
+ * (three wide renders in one row), then the LA Pride campaign, then
  * the personal liveries (the Team Yamato Honda Super-N and the 2CV special
  * editions), then the Piper-Heidsieck tin as the packaging piece, then
  * Bombay Sapphire and the Gipsy Hill COOLADA can, so the page also covers
@@ -392,15 +392,16 @@ export default async function WheelsPage() {
 
   const { lightbox, stills } = createLightbox();
 
-  // Registered in visual order.
+  // Registered in visual order, so the lightbox arrows follow the page: the
+  // 505 first, then the Dakar. Swap these calls with the sections.
   // The Dakar section as two rows of three, in reading order: the two
   // illustrations and the reference photo, then the two Blender renders and
   // the flat livery drawing they were mapped from.
   const dakarImages = dakar
     ? [dakar.hero, dakar.heroPair, dakar.heroUnder, ...DAKAR_RENDERS, dakar.heroThird]
     : [];
-  const dakarStills = await stills(dakarImages);
   const nomadStills = await stills(FIVE_OH_FIVE);
+  const dakarStills = await stills(dakarImages);
   const laPrideStills = await stills(LA_PRIDE);
   const yamatoStack =
     yamato?.heroUnder && yamato.heroPair
@@ -485,54 +486,7 @@ export default async function WheelsPage() {
           </div>
         </div>
 
-        {dakar && dakarStills.length === 6 && (
-          <Section first>
-            <Block
-              bold
-              label="Porsche 911 Dakar · Personal"
-              href="/work/porsche-911-dakar-iltis"
-            >
-              <p className="type-label mb-4 text-ink-muted">
-                <span className="text-ink">Illustration · Vehicle livery · 3D</span> · 2 Illustrations · 2 Renders · 1 Livery Layout
-              </p>
-              {/* Two rows of three equal columns. Top: the two illustrations
-                  and the Volkswagen reference photo, all 16/9 (the photo is
-                  cropped from 3/2; the lightbox opens it whole). Bottom: the
-                  two renders and the flat livery drawing, all 4/5 (the
-                  drawing is contained, on no background, so it shows as
-                  Josh's transparent file with none of it cut). */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-5">
-                {dakarStills.map((still, i) => (
-                  <div key={still.src}>
-                    <LbTile
-                      index={still.lb}
-                      label={still.alt}
-                      className={`relative block w-full overflow-hidden rounded-frame ${i === 5 ? "" : "bg-placeholder"} ${i < 3 ? "aspect-video" : "aspect-[4/5]"}`}
-                    >
-                      <Image
-                        src={still.src}
-                        alt={still.alt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, 33vw"
-                        quality={90}
-                        className={i === 5 ? "object-contain" : "object-cover"}
-                      />
-                    </LbTile>
-                    {i === 2 && (
-                      <p className="type-label mt-3 text-ink-muted">{still.alt}</p>
-                    )}
-                  </div>
-                ))}
-              </div>
-              <Blurb>
-                {`${dakar.brief[0]} I illustrated the idea first, then drew the livery flat as a technical drawing, mapped it onto the 3D model as a UV map and rendered it in Blender.`}
-              </Blurb>
-              <Skills items={["Art direction", "Livery design", "Vehicle graphics", "Livery layout drawing", "UV mapping", "Blender", "Illustration"]} />
-            </Block>
-          </Section>
-        )}
-
-        <Section first={!(dakar && dakarStills.length === 6)}>
+        <Section first>
           <Block bold
             label="505 Touring launch · Visual toolkit"
             href="/work/nomad-wheels-505-livery"
@@ -591,6 +545,53 @@ export default async function WheelsPage() {
             />
           </div>
         </Section>
+
+        {dakar && dakarStills.length === 6 && (
+          <Section>
+            <Block
+              bold
+              label="Porsche 911 Dakar · Personal"
+              href="/work/porsche-911-dakar-iltis"
+            >
+              <p className="type-label mb-4 text-ink-muted">
+                <span className="text-ink">Illustration · Vehicle livery · 3D</span> · 2 Illustrations · 2 Renders · 1 Livery Layout
+              </p>
+              {/* Two rows of three equal columns. Top: the two illustrations
+                  and the Volkswagen reference photo, all 16/9 (the photo is
+                  cropped from 3/2; the lightbox opens it whole). Bottom: the
+                  two renders and the flat livery drawing, all 4/5 (the
+                  drawing is contained, on no background, so it shows as
+                  Josh's transparent file with none of it cut). */}
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-5">
+                {dakarStills.map((still, i) => (
+                  <div key={still.src}>
+                    <LbTile
+                      index={still.lb}
+                      label={still.alt}
+                      className={`relative block w-full overflow-hidden rounded-frame ${i === 5 ? "" : "bg-placeholder"} ${i < 3 ? "aspect-video" : "aspect-[4/5]"}`}
+                    >
+                      <Image
+                        src={still.src}
+                        alt={still.alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                        quality={90}
+                        className={i === 5 ? "object-contain" : "object-cover"}
+                      />
+                    </LbTile>
+                    {i === 2 && (
+                      <p className="type-label mt-3 text-ink-muted">{still.alt}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <Blurb>
+                {`${dakar.brief[0]} I illustrated the idea first, then drew the livery flat as a technical drawing, mapped it onto the 3D model as a UV map and rendered it in Blender.`}
+              </Blurb>
+              <Skills items={["Art direction", "Livery design", "Vehicle graphics", "Livery layout drawing", "UV mapping", "Blender", "Illustration"]} />
+            </Block>
+          </Section>
+        )}
 
         <Section>
           <Block bold label="LA Pride · Visual system" href="/work/la-pride">
