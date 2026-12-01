@@ -1,12 +1,12 @@
 import Image from "next/image";
 
-import { ReelHeart } from "@/components/carwow/reel-heart";
-import { ReelPlayhead } from "@/components/carwow/reel-playhead";
+import { ReelHeart } from "@/components/ads/reel-heart";
+import { ReelPlayhead } from "@/components/ads/reel-playhead";
 import { ProjectVideo } from "@/components/work/project-video";
 
 /*
  * A screen recording inside the iPhone mockup. The frame is a transparent
- * cut-out (public/carwow/phone-frame.webp, built by scripts/mockups/) whose
+ * cut-out (public/ads/phone-frame.webp, built by scripts/mockups/) whose
  * screen is a hole, so the clip sits behind it and nothing but the phone's own
  * edge shows. The Story interface (handle on top, message bar underneath) is
  * drawn in code over the black bars the 9:16 clip leaves. Sizes are in cqw so
@@ -109,7 +109,7 @@ export function ReelPhone({
         </div>
       </div>
       <Image
-        src="/carwow/phone-frame.webp"
+        src="/ads/phone-frame.webp"
         alt=""
         width={700}
         height={1299}
