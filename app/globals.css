@@ -21,7 +21,7 @@
      instead - so for nav bar etc," 2026-09). The token stays as the seam
      so a future accent colour is a one-line swap. Red is retired too. */
   --color-brand: #30b7ff; /* primary path — hire / commission / wordmark */
-  --color-like: #ff3040; /* a liked heart — the Carwow page's Reel easter egg only */
+  --color-like: #ff3040; /* a liked heart — the Reel easter egg in the shared ad phones */
   --color-accent: var(--color-brand); /* was purple #ae88ff */
   --color-highlight: #ffb600; /* per-project accent wash */
 
@@ -802,7 +802,7 @@
   }
 }
 
-/* Carwow application page: a row of images that all share one height. On
+/* Application pages: a row of images that all share one height. On
    phones each is a fixed-height scroll item; from md the row fills its width
    and every item grows in proportion to its own aspect ratio, which is what
    makes the heights match. */
@@ -819,7 +819,7 @@
   }
 }
 
-/* The row on the private application pages (/lego, /koto, /carwow, /monzo).
+/* The row on the private application pages (/lego, /koto, /meta, /wheels).
    From md the items sit side by side at one shared height, like .height-row.
    On a phone it is a swipe carousel whose slides are each the full width of
    the column, at their own aspect ratio: the first image is its normal size
