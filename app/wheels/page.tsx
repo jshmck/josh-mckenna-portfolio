@@ -31,13 +31,12 @@ import { siteConfig } from "@/lib/site";
  * site has no auth, so this is "unlisted", not "secret".
  *
  * A clone of /lego (same projects, same order, same building blocks), with
- * the application-specific parts taken out: no CV or cover letter buttons
- * (the CV's header names joshmckenna.com/lego and the letter is addressed to
- * LEGO, so neither can be shared from here), and no "open to relocation".
- * Add a Hot Wheels CV under public/wheels/ and put the buttons back if one is
- * made. The intro also differs: it talks cars first and points at the 911
- * Dakar (which opens the projects) where /lego's names LA Pride, the way
- * the two audiences read.
+ * the application-specific parts changed: its own CV and cover letter in
+ * public/wheels/ (the /lego ones can't be shared from here: the CV's header
+ * names joshmckenna.com/lego and the letter is addressed to LEGO), and no
+ * "open to relocation". The intro also differs: it talks cars first and
+ * points at the 911 Dakar (which opens the projects) where /lego's names LA
+ * Pride, the way the two audiences read.
  *
  * Order, as on /lego: the 911 Dakar as the 1980 Paris–Dakar Iltis (three
  * wide renders in one row), then the two paid, lead-role pieces back to back
@@ -220,6 +219,12 @@ const Z1_COLOURS = [
  *  characters, left on the frame's edge) and one gap, the same in every
  *  section. */
 const BLURB = "type-lede mt-6 max-w-[60ch] text-ink";
+
+/** The CV and cover letter buttons: the contact form's HOWDY pill, the same
+ *  recipe as the Work filter chips (components/contact/enquiry-form.tsx):
+ *  ink outline at rest, brand outline on hover, filled brand on press. */
+const DOC_PILL =
+  "font-grotesque inline-block rounded-full border border-ink px-4 py-[9.5px] text-[11px] leading-none font-semibold uppercase tracking-[0.02em] text-ink-muted text-trim-caps transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 hover:border-brand hover:text-brand active:border-brand active:bg-brand active:text-canvas";
 
 /** Shorter than this and a write-up stays one column. */
 const LONG_BLURB = 230;
@@ -438,8 +443,8 @@ export default async function WheelsPage() {
         </p>
 
         {/* The CV's own facts, for a reviewer who stops here: where, how
-            long, and the tools. All of it is lifted from the CV; change it
-            there first. Left column only, like /lego, so the measure matches. */}
+            long, and the tools, then the two documents. All of it is lifted
+            from the CV; change it there first. */}
         <div className="mt-8 grid gap-6 xl:grid-cols-2 xl:gap-x-8">
           <dl className="grid grid-cols-[6.5rem_1fr] items-baseline gap-x-4 gap-y-3 text-ink">
             <dt className="type-label">Based</dt>
@@ -457,6 +462,27 @@ export default async function WheelsPage() {
               Cavalry, Procreate
             </dd>
           </dl>
+          {/* The two documents, as the contact form's HOWDY button. */}
+          <div className="flex flex-wrap items-start gap-3">
+            <a
+              href="/wheels/josh-mckenna-cv.pdf"
+              target="_blank"
+              rel="noopener"
+              aria-label="CV (PDF, opens in a new tab)"
+              className={DOC_PILL}
+            >
+              CV
+            </a>
+            <a
+              href="/wheels/josh-mckenna-cover-letter.pdf"
+              target="_blank"
+              rel="noopener"
+              aria-label="Cover letter (PDF, opens in a new tab)"
+              className={DOC_PILL}
+            >
+              Cover letter
+            </a>
+          </div>
         </div>
 
         {dakar && dakarStills.length === 6 && (
