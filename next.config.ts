@@ -58,10 +58,14 @@ const nextConfig: NextConfig = {
         source: "/meta",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
       },
-      // And Hot Wheels'. No PDFs under it (the CV and cover letter are
-      // LEGO-specific), so unlike /lego there's no file rule.
+      // And Hot Wheels'. Its own CV and cover letter, kept out of search for
+      // the same reason as /lego's (the CV carries a phone number).
       {
         source: "/wheels",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
+      {
+        source: "/wheels/:file.pdf",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
       },
       {
