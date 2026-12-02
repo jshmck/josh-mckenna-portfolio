@@ -17,7 +17,6 @@ import {
   StillRow,
   StillTile,
 } from "@/components/koto/page-parts";
-import { HeroStackLightbox } from "@/components/work/hero-stack-lightbox";
 import { ProjectLightboxProvider } from "@/components/work/project-lightbox-context";
 import { ProjectVideo } from "@/components/work/project-video";
 import { createLightbox, img } from "@/lib/koto-lightbox";
@@ -30,15 +29,16 @@ import { siteConfig } from "@/lib/site";
  * an X-Robots-Tag header in next.config.ts), not in the sitemap. A static
  * site has no auth, so this is "unlisted", not "secret".
  *
- * A clone of /wheels (same projects, same building blocks), reordered
- * brand-first for a branding and illustration studio. The posting asks for
- * logos and identity systems carried across collateral, plus original
- * illustration, so the LA Pride identity system leads, then the Nomad 505
- * Touring launch as a brand toolkit, then the packaging (Piper-Heidsieck,
- * Bombay Sapphire, the Gipsy Hill COOLADA can), then the Google Allo
- * Pride stickers (the pitch mentions the set, so the page shows it), then the
- * personal illustration and livery work (the 911 Dakar, Team Yamato, the 2CV special
- * editions), then the static ads, then More.
+ * A clone of /wheels (same building blocks), reordered brand-first for a
+ * branding and illustration studio and kept light on cars. The posting asks
+ * for logos and identity systems carried across collateral, plus original
+ * illustration, so the LA Pride identity system leads, then the packaging
+ * (Piper-Heidsieck, Bombay Sapphire, the Gipsy Hill COOLADA can), then the
+ * Google Allo Pride stickers (the pitch mentions the set, so the page shows
+ * it). The cars come after: the Nomad 505 Touring launch as a brand toolkit,
+ * the static ads for the same client, and the 911 Dakar as personal
+ * illustration. Team Yamato and the 2CV special editions are left to the
+ * main portfolio, and More is brand and illustration work only.
  *
  * No CV or cover letter buttons: the application goes by email with the CV
  * attached, so this page is only the portfolio link. Availability
@@ -200,20 +200,6 @@ const GOOGLE = [
   img("its-all-love", "04-hero-light", "1/1", "Four stickers from the set"),
 ];
 
-/** Three special editions on the new 2CV, homages to the old ones. Source
- *  renders are 16:9; padded top and bottom with the same grained blue so
- *  the 4/5 tiles crop nothing off the car. */
-const TWO_CV_SPECIALS = [
-  img("citroen-2cv-concept", "07-2cv-bic-green", "4/5", "New Citroën 2CV in a blue and yellow Bic special edition"),
-  img("citroen-2cv-concept", "08-2cv-spot-stripe-v3", "4/5", "New Citroën 2CV in an orange and white Spot special edition with a striped roof"),
-  img("citroen-2cv-concept", "09-2cv-cocorico-green", "4/5", "New Citroën 2CV in a blue, white and red Cocorico special edition"),
-];
-
-const Z1_COLOURS = [
-  img("figma-bmw-z1", "04-z1-red-4x5", "4/5", "The Z1 in red"),
-  img("figma-bmw-z1", "06-z1-blue-4x5", "4/5", "The Z1 in blue"),
-];
-
 /* Each section's small deliverables line opens with its discipline
    ("Graphic design", "Illustration", ...) in text-ink, so a reviewer hiring
    a graphic designer can see at a glance which pieces are which. Tags are
@@ -355,36 +341,26 @@ const MORE: {
     },
   },
   {
-    slug: "ford-bronco",
-    label: "Ford · Bronco",
+    slug: "hsbc-pride-logo",
+    label: "HSBC · Pride logo",
   },
   {
-    slug: "figma-bmw-z1",
-    label: "BMW · Z1",
-    image: Z1_COLOURS[0],
-    hover: Z1_COLOURS[1],
+    slug: "mr-porter-miami-invites",
+    label: "Mr Porter · Miami invites",
   },
   {
-    slug: "hello-twingo",
-    label: "Renault · Hello Twingo",
+    slug: "ual-welcome-booklets",
+    label: "UAL · Welcome booklets",
   },
   {
-    slug: "beefbar-posters",
-    label: "Beefbar · Monte Carlo",
-    // The Monte Carlo Lambo from the home page, as its silent card clip.
-    video: "/work/beefbar-posters/15-monte-carlo-lambo-card.mp4",
-    image: {
-      src: "/work/beefbar-posters/15-monte-carlo-lambo-poster.webp",
-      ratio: "4/5",
-      alt: "The Monte Carlo poster animated, a Lamborghini Miura outside the Casino",
-    },
+    slug: "vogue-sun-tan",
+    label: "Vogue · Spot illustrations",
   },
 ];
 
 export default async function JacoberPage() {
   const dakar = getProject("porsche-911-dakar-iltis");
   const nomad = getProject("nomad-wheels-505-livery");
-  const yamato = getProject("team-yamato-super-n");
   const laPrideProject = getProject("la-pride");
   const piper = getProject("piper-heidsieck");
   const bombay = getProject("bombay-sapphire");
@@ -392,8 +368,8 @@ export default async function JacoberPage() {
   const { lightbox, stills } = createLightbox();
 
   // Registered in visual order, so the lightbox arrows follow the page: LA
-  // Pride, the 505, the packaging, the Google stickers, then the Dakar and
-  // the other cars. Move these calls with the sections.
+  // Pride, the packaging, the Google stickers, then the 505 and the Dakar.
+  // Move these calls with the sections.
   // The Dakar section as two rows of three, in reading order: the two
   // illustrations and the reference photo, then the two Blender renders and
   // the flat livery drawing they were mapped from.
@@ -401,18 +377,12 @@ export default async function JacoberPage() {
     ? [dakar.hero, dakar.heroPair, dakar.heroUnder, ...DAKAR_RENDERS, dakar.heroThird]
     : [];
   const laPrideStills = await stills(LA_PRIDE);
-  const nomadStills = await stills(FIVE_OH_FIVE);
   const piperStills = await stills(PIPER);
   const bombayStills = await stills(BOMBAY_BOTTLES);
   const gipsyStills = await stills(GIPSY_HILL);
   const googleStills = await stills(GOOGLE);
+  const nomadStills = await stills(FIVE_OH_FIVE);
   const dakarStills = await stills(dakarImages);
-  const yamatoStack =
-    yamato?.heroUnder && yamato.heroPair
-      ? ([yamato.hero, yamato.heroUnder, yamato.heroPair] as const)
-      : undefined;
-  const yamatoStills = yamatoStack ? await stills([...yamatoStack]) : [];
-  const twoCvSpecialStills = await stills(TWO_CV_SPECIALS);
 
   const more = MORE.flatMap((item) => {
     const project = getProject(item.slug);
@@ -518,66 +488,6 @@ export default async function JacoberPage() {
               ]}
             />
           </Block>
-        </Section>
-
-        <Section>
-          <Block bold
-            label="505 Touring launch · Visual toolkit"
-            href="/work/nomad-wheels-505-livery"
-          >
-            {nomad && (
-              <p className="type-label mb-4 text-ink-muted">
-                <span className="text-ink">Illustration · Graphic design</span> · {nomad.deliverables}
-              </p>
-            )}
-            {/* Drawing and side photo lead, level with each other; the film
-                is the second row. */}
-            <div className="space-y-3 md:space-y-5">
-              <StillRow
-                stills={nomadStills.slice(0, 2)}
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-              {nomad?.heroVideo && (
-                <ProjectVideo
-                  video={{
-                    src: nomad.heroVideo.src,
-                    alt: nomad.heroVideo.alt,
-                    poster: nomad.heroVideo.poster,
-                  }}
-                  sound
-                  ratio="16/9"
-                />
-              )}
-            </div>
-            <Blurb>
-              A visual toolkit for Nomad Wheels&apos; 505 Touring launch, built
-              from a vintage Dakar rally look: the identity, the livery and wrap
-              graphics, posters, apparel and a race suit, all prepared as
-              production-ready artwork for print and the wrap. The Land Cruiser
-              is mine and that&apos;s me driving.
-            </Blurb>
-            <Skills
-              items={[
-                "Livery design",
-                "Identity and logos",
-                "Visual toolkit",
-                "Technical drawing",
-                "Vehicle graphics",
-                "Apparel",
-                "Print-ready artwork",
-              ]}
-            />
-          </Block>
-          <div className="space-y-3 md:space-y-5">
-            <StillRow
-              stills={nomadStills.slice(2, 4)}
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-            <StillRow
-              stills={nomadStills.slice(4)}
-              sizes="(max-width: 768px) 100vw, 40vw"
-            />
-          </div>
         </Section>
 
         <Section>
@@ -726,6 +636,88 @@ export default async function JacoberPage() {
           </Block>
         </Section>
 
+        <Section>
+          <Block bold
+            label="505 Touring launch · Visual toolkit"
+            href="/work/nomad-wheels-505-livery"
+          >
+            {nomad && (
+              <p className="type-label mb-4 text-ink-muted">
+                <span className="text-ink">Illustration · Graphic design</span> · {nomad.deliverables}
+              </p>
+            )}
+            {/* Drawing and side photo lead, level with each other; the film
+                is the second row. */}
+            <div className="space-y-3 md:space-y-5">
+              <StillRow
+                stills={nomadStills.slice(0, 2)}
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+              {nomad?.heroVideo && (
+                <ProjectVideo
+                  video={{
+                    src: nomad.heroVideo.src,
+                    alt: nomad.heroVideo.alt,
+                    poster: nomad.heroVideo.poster,
+                  }}
+                  sound
+                  ratio="16/9"
+                />
+              )}
+            </div>
+            <Blurb>
+              A visual toolkit for Nomad Wheels&apos; 505 Touring launch, built
+              from a vintage Dakar rally look: the identity, the livery and wrap
+              graphics, posters, apparel and a race suit, all prepared as
+              production-ready artwork for print and the wrap. The Land Cruiser
+              is mine and that&apos;s me driving.
+            </Blurb>
+            <Skills
+              items={[
+                "Livery design",
+                "Identity and logos",
+                "Visual toolkit",
+                "Technical drawing",
+                "Vehicle graphics",
+                "Apparel",
+                "Print-ready artwork",
+              ]}
+            />
+          </Block>
+          <div className="space-y-3 md:space-y-5">
+            <StillRow
+              stills={nomadStills.slice(2, 4)}
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+            <StillRow
+              stills={nomadStills.slice(4)}
+              sizes="(max-width: 768px) 100vw, 40vw"
+            />
+          </div>
+        </Section>
+
+        <Section>
+          <Block bold label="Graphic design">
+            <p className="type-label mb-6 text-ink-muted">
+              Allied Wheel Components · Static ads · Graphic elements · Logos
+            </p>
+            {/* The Tax Return Sale static ads from the Carwow page, each in the
+                four formats it ran in on an iPhone: look-only, so they stay
+                out of the lightbox. */}
+            <div className="space-y-10">
+              <div>
+                <p className="type-label mb-4 text-ink">Nomad</p>
+                <PhoneRow phones={NOMAD_FORMATS} brand="Nomad Tax Return Sale" />
+              </div>
+              <div>
+                <p className="type-label mb-4 text-ink">Möbelwagen</p>
+                <PhoneRow phones={MOBELWAGEN_FORMATS} brand="Möbelwagen Tax Return Sale" />
+              </div>
+            </div>
+            <Skills items={["Advertising", "Campaign toolkits", "Multi-format artwork"]} />
+          </Block>
+        </Section>
+
         {dakar && dakarStills.length === 6 && (
           <Section>
             <Block
@@ -772,89 +764,6 @@ export default async function JacoberPage() {
             </Block>
           </Section>
         )}
-
-        <Section>
-          <Block bold
-            label="Team Yamato · Personal"
-            href="/work/team-yamato-super-n"
-          >
-            {yamato && (
-              <p className="type-label mb-4 text-ink-muted">
-                <span className="text-ink">Illustration · Graphic design</span> · {yamato.deliverables}
-              </p>
-            )}
-            {yamatoStack && yamatoStills[0] && (
-              <HeroStackLightbox
-                images={[yamatoStack[0], yamatoStack[1], yamatoStack[2]]}
-                indexOffset={yamatoStills[0].lb}
-              />
-            )}
-            {yamato?.brief[0] && (
-              <Blurb>
-                {yamato.brief[0]}
-              </Blurb>
-            )}
-            <Skills items={["Art direction", "Livery design", "Vehicle graphics", "Decal placement sheet", "Illustration"]} />
-          </Block>
-        </Section>
-
-        <Section>
-          <Block bold
-            label="Citroën 2CV · Special editions"
-            href="/work/citroen-2cv-concept"
-          >
-            <p className="type-label mb-4 text-ink-muted">
-              <span className="text-ink">Graphic design</span> · Vehicle livery
-            </p>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-5">
-              {twoCvSpecialStills.map((still) => (
-                <LbTile
-                  key={still.src}
-                  index={still.lb}
-                  label={still.alt}
-                  className="relative aspect-[4/5] overflow-hidden rounded-frame bg-placeholder"
-                >
-                  <Image
-                    src={still.src}
-                    alt={still.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 33vw"
-                    className="object-cover"
-                  />
-                </LbTile>
-              ))}
-            </div>
-            <Blurb>
-              I&apos;m looking forward to seeing what special editions we get
-              with the new 2CV. Here are some of my favourites from the old
-              ones, reworked to the new body: Saxo Bic, 2CV Spot and the 2CV
-              Cocorico.
-            </Blurb>
-            <Skills items={["Art direction", "Livery design", "Vehicle graphics", "Illustration"]} />
-          </Block>
-        </Section>
-
-        <Section>
-          <Block bold label="Graphic design">
-            <p className="type-label mb-6 text-ink-muted">
-              Allied Wheel Components · Static ads · Graphic elements · Logos
-            </p>
-            {/* The Tax Return Sale static ads from the Carwow page, each in the
-                four formats it ran in on an iPhone: look-only, so they stay
-                out of the lightbox. */}
-            <div className="space-y-10">
-              <div>
-                <p className="type-label mb-4 text-ink">Nomad</p>
-                <PhoneRow phones={NOMAD_FORMATS} brand="Nomad Tax Return Sale" />
-              </div>
-              <div>
-                <p className="type-label mb-4 text-ink">Möbelwagen</p>
-                <PhoneRow phones={MOBELWAGEN_FORMATS} brand="Möbelwagen Tax Return Sale" />
-              </div>
-            </div>
-            <Skills items={["Advertising", "Campaign toolkits", "Multi-format artwork"]} />
-          </Block>
-        </Section>
 
         <Section>
           <Block bold label="More">
