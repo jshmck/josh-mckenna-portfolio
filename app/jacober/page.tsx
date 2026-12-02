@@ -33,12 +33,13 @@ import { siteConfig } from "@/lib/site";
  * branding and illustration studio and kept light on cars. The posting asks
  * for logos and identity systems carried across collateral, plus original
  * illustration, so the LA Pride identity system leads, then the packaging
- * (Piper-Heidsieck, Bombay Sapphire, the Gipsy Hill COOLADA can), then the
- * Google Allo Pride stickers (the pitch mentions the set, so the page shows
- * it). The cars come after: the Nomad 505 Touring launch as a brand toolkit,
- * the static ads for the same client, and the 911 Dakar as personal
- * illustration. Team Yamato and the 2CV special editions are left to the
- * main portfolio, and More is brand and illustration work only.
+ * (Piper-Heidsieck, Bombay Sapphire, the Gipsy Hill COOLADA can, Kiehl's),
+ * then the Google Allo Pride stickers (the pitch mentions the set, so the
+ * page shows it). The Nomad 505 Touring launch (a brand toolkit) and the
+ * static ads for the same client follow, then the VOXI and Wagamama
+ * campaigns. The cars that were on /wheels (the 911 Dakar, Team Yamato, the
+ * 2CV special editions) are left to the main portfolio, and More is brand
+ * and illustration work only.
  *
  * No CV or cover letter buttons: the application goes by email with the CV
  * attached, so this page is only the portfolio link. Availability
@@ -173,13 +174,6 @@ const BOMBAY_BOTTLES = [
   ),
 ];
 
-/** The final Blender renders of the 911 Dakar, front and rear, with the
- *  livery drawing applied as a UV map. Josh's 4:5 exports, used only here. */
-const DAKAR_RENDERS = [
-  img("porsche-911-dakar-iltis", "10-render-sand-blue-front", "4/5", "Blender render of the 911 Dakar in the sand and blue livery, front three-quarter"),
-  img("porsche-911-dakar-iltis", "11-render-sand-blue-rear", "4/5", "Blender render of the 911 Dakar in the sand and blue livery, rear three-quarter"),
-];
-
 /** Gipsy Hill's COOLADA can: the photos Josh posted, cropped to 4/5. */
 const GIPSY_HILL = [
   img("gipsy-hill-coolada", "01-coolada-pineapple", "4/5", "The COOLADA can beside a pineapple and a Piña Colada"),
@@ -198,6 +192,38 @@ const GOOGLE = [
     "The full 24-sticker Pride set for Google Allo, 2017",
   ),
   img("its-all-love", "04-hero-light", "1/1", "Four stickers from the set"),
+];
+
+/** Kiehl's 2023 Pride campaign: the limited-edition jar, then two of the
+ *  character sheets. */
+const KIEHLS = [
+  img(
+    "kiehls-trevor-project",
+    "01-kiehls-trevor-project-face-cream-ultra-facial-cream",
+    "1/1",
+    "Limited-edition Ultra Facial Cream in the Pride packaging",
+  ),
+  img("kiehls-trevor-project", "02-characters-1", "1/1", "The cast of characters"),
+  img("kiehls-trevor-project", "03-characters-2", "1/1", "More of the cast"),
+];
+
+/** VOXI's 2019 Pride campaign: the banner with the whole cast, then the same
+ *  characters on a phone case, on pin badges and as a square tile. */
+const VOXI = [
+  img("voxi-pride", "01-banner", "2400/713", "The full VOXI Pride cast, as a banner"),
+  img("voxi-pride", "07-phone", "1/1", "VOXI × Josh McKenna, on a phone case"),
+  img("voxi-pride", "08-pins", "1/1", "The artwork on pin badges"),
+  img("voxi-pride", "06-vox-12", "1/1", "Endless Love: the kiss"),
+];
+
+/** Wagamama's Pride windows: Marble Arch and Old Street, the artwork itself
+ *  (two versions), then the Brighton install. */
+const WAGAMAMA = [
+  img("wagamama-pride", "04-marble-arch", "3/2", "The window at Wagamama's Marble Arch"),
+  img("wagamama-pride", "03-old-street", "5/3", "The window at Wagamama's Old Street"),
+  img("wagamama-pride", "02-proud-beyond-pride-full-hr", "16/9", "The full Proud beyond Pride artwork"),
+  img("wagamama-pride", "01-brighton-hr-v2", "16/9", "The full Wagamama Brighton Pride artwork"),
+  img("wagamama-pride", "06-window-install", "1/1", "The finished window, installed at Wagamama Brighton"),
 ];
 
 /* Each section's small deliverables line opens with its discipline
@@ -284,15 +310,6 @@ const MORE: {
   label?: string;
 }[] = [
   {
-    slug: "voxi-pride",
-    image: {
-      src: "/work/voxi-pride/07-phone.webp",
-      ratio: "1/1",
-      alt: "The Voxi Pride phone case",
-    },
-  },
-  { slug: "kiehls-trevor-project" },
-  {
     slug: "instagram-sticker",
     // The sticker set on a phone, not the sticker character: it's the
     // clearest "what was this" shot. 16/9 source; 55% centres the phone in
@@ -310,27 +327,6 @@ const MORE: {
       poster: "/work/instagram-sticker/11-sticker-animation-poster.webp",
       alt: "The Instagram Pride sticker moving on a light pink background",
     },
-  },
-  {
-    slug: "wagamama-pride",
-    // The corner window with its decals, at Marble Arch: the photo runs
-    // curved around the building's corner. 3/2 source, centred in the 4/5
-    // crop so the middle figure and "Proud beyond Pride" stay in.
-    image: {
-      src: "/work/wagamama-pride/04-marble-arch.webp",
-      ratio: "3/2",
-      alt: "The Pride window wrapped around the corner of Wagamama Marble Arch",
-    },
-    position: "50% center",
-    // The finished window at Wagamama Brighton on hover, per Josh (the
-    // photo, not the flat artwork). 100% keeps the black strip down the
-    // photo's left edge out of the 4/5 crop.
-    hover: {
-      src: "/work/wagamama-pride/06-window-install.webp",
-      ratio: "1/1",
-      alt: "The finished window, installed at Wagamama Brighton",
-    },
-    hoverPosition: "100% center",
   },
   {
     slug: "levis-rainbow-rodeo",
@@ -359,30 +355,28 @@ const MORE: {
 ];
 
 export default async function JacoberPage() {
-  const dakar = getProject("porsche-911-dakar-iltis");
   const nomad = getProject("nomad-wheels-505-livery");
   const laPrideProject = getProject("la-pride");
   const piper = getProject("piper-heidsieck");
   const bombay = getProject("bombay-sapphire");
+  const kiehls = getProject("kiehls-trevor-project");
+  const voxi = getProject("voxi-pride");
+  const wagamama = getProject("wagamama-pride");
 
   const { lightbox, stills } = createLightbox();
 
   // Registered in visual order, so the lightbox arrows follow the page: LA
-  // Pride, the packaging, the Google stickers, then the 505 and the Dakar.
-  // Move these calls with the sections.
-  // The Dakar section as two rows of three, in reading order: the two
-  // illustrations and the reference photo, then the two Blender renders and
-  // the flat livery drawing they were mapped from.
-  const dakarImages = dakar
-    ? [dakar.hero, dakar.heroPair, dakar.heroUnder, ...DAKAR_RENDERS, dakar.heroThird]
-    : [];
+  // Pride, the packaging (Kiehl's last), the Google stickers, the 505, then
+  // VOXI and Wagamama. Move these calls with the sections.
   const laPrideStills = await stills(LA_PRIDE);
   const piperStills = await stills(PIPER);
   const bombayStills = await stills(BOMBAY_BOTTLES);
   const gipsyStills = await stills(GIPSY_HILL);
+  const kiehlsStills = await stills(KIEHLS);
   const googleStills = await stills(GOOGLE);
   const nomadStills = await stills(FIVE_OH_FIVE);
-  const dakarStills = await stills(dakarImages);
+  const voxiStills = await stills(VOXI);
+  const wagamamaStills = await stills(WAGAMAMA);
 
   const more = MORE.flatMap((item) => {
     const project = getProject(item.slug);
@@ -602,6 +596,22 @@ export default async function JacoberPage() {
         </Section>
 
         <Section>
+          <Block bold label="Kiehl's · Pride campaign" href="/work/kiehls-trevor-project">
+            {kiehls && (
+              <p className="type-label mb-4 text-ink-muted">
+                <span className="text-ink">Illustration</span> ·{" "}
+                {kiehls.deliverables}
+              </p>
+            )}
+            <StillRow
+              stills={kiehlsStills}
+              sizes="(max-width: 768px) 60vw, 30vw"
+            />
+            {kiehls?.brief[0] && <Blurb>{kiehls.brief[0]}</Blurb>}
+          </Block>
+        </Section>
+
+        <Section>
           <Block bold label="Google · Pride stickers">
             <p className="type-label mb-4 text-ink-muted">
               <span className="text-ink">Iconography · Illustration</span> · 24
@@ -718,52 +728,55 @@ export default async function JacoberPage() {
           </Block>
         </Section>
 
-        {dakar && dakarStills.length === 6 && (
-          <Section>
-            <Block
-              bold
-              label="Porsche 911 Dakar · Personal"
-              href="/work/porsche-911-dakar-iltis"
-            >
+        <Section>
+          <Block bold label="VOXI by Vodafone · Pride campaign" href="/work/voxi-pride">
+            {voxi && (
               <p className="type-label mb-4 text-ink-muted">
-                <span className="text-ink">Illustration · Vehicle livery · 3D</span> · 2 Illustrations · 2 Renders · 1 Livery Layout
+                <span className="text-ink">Illustration</span> ·{" "}
+                {voxi.deliverables}
               </p>
-              {/* Two rows of three equal columns. Top: the two illustrations
-                  and the Volkswagen reference photo, all 16/9 (the photo is
-                  cropped from 3/2; the lightbox opens it whole). Bottom: the
-                  two renders and the flat livery drawing, all 4/5 (the
-                  drawing is contained, on no background, so it shows as
-                  Josh's transparent file with none of it cut). */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-5">
-                {dakarStills.map((still, i) => (
-                  <div key={still.src}>
-                    <LbTile
-                      index={still.lb}
-                      label={still.alt}
-                      className={`relative block w-full overflow-hidden rounded-frame ${i === 5 ? "" : "bg-placeholder"} ${i < 3 ? "aspect-video" : "aspect-[4/5]"}`}
-                    >
-                      <Image
-                        src={still.src}
-                        alt={still.alt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, 33vw"
-                        quality={90}
-                        className={i === 5 ? "object-contain" : "object-cover"}
-                      />
-                    </LbTile>
-                    {i === 2 && (
-                      <p className="type-label mt-3 text-ink-muted">{still.alt}</p>
-                    )}
-                  </div>
-                ))}
-              </div>
-              <Blurb>
-                {`${dakar.brief[0]} I illustrated the idea first, then drew the livery flat as a technical drawing, mapped it onto the 3D model as a UV map and rendered it in Blender.`}
-              </Blurb>
-              <Skills items={["Art direction", "Livery design", "Vehicle graphics", "Livery layout drawing", "UV mapping", "Blender", "Illustration"]} />
-            </Block>
-          </Section>
-        )}
+            )}
+            <div className="space-y-3 md:space-y-5">
+              <StillRow
+                stills={voxiStills.slice(0, 1)}
+                sizes="(max-width: 768px) 100vw, 100vw"
+              />
+              <StillRow
+                stills={voxiStills.slice(1)}
+                sizes="(max-width: 768px) 60vw, 30vw"
+              />
+            </div>
+            {voxi?.brief[0] && <Blurb>{voxi.brief[0]}</Blurb>}
+          </Block>
+        </Section>
+
+        <Section>
+          <Block bold label="Wagamama · Pride windows" href="/work/wagamama-pride">
+            {wagamama && (
+              <p className="type-label mb-4 text-ink-muted">
+                <span className="text-ink">Illustration</span> ·{" "}
+                {wagamama.deliverables}
+              </p>
+            )}
+            <div className="space-y-3 md:space-y-5">
+              <StillRow
+                stills={wagamamaStills.slice(0, 2)}
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+              <StillRow
+                stills={wagamamaStills.slice(2)}
+                sizes="(max-width: 768px) 60vw, 33vw"
+              />
+            </div>
+            <Blurb>
+              One Pride window design for Wagamama&apos;s UK restaurants in
+              2022, resized for each site&apos;s own windows, from a corner
+              display at Marble Arch to a multi-window front at Old Street. In
+              2023 the Brighton restaurant got its own window, which is now a
+              permanent feature.
+            </Blurb>
+          </Block>
+        </Section>
 
         <Section>
           <Block bold label="More">
