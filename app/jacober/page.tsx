@@ -35,8 +35,9 @@ import { siteConfig } from "@/lib/site";
  * logos and identity systems carried across collateral, plus original
  * illustration, so the LA Pride identity system leads, then the Nomad 505
  * Touring launch as a brand toolkit, then the packaging (Piper-Heidsieck,
- * Bombay Sapphire, the Gipsy Hill COOLADA can), then the personal
- * illustration and livery work (the 911 Dakar, Team Yamato, the 2CV special
+ * Bombay Sapphire, the Gipsy Hill COOLADA can), then the Google Allo
+ * Pride stickers (the pitch mentions the set, so the page shows it), then the
+ * personal illustration and livery work (the 911 Dakar, Team Yamato, the 2CV special
  * editions), then the static ads, then More.
  *
  * No CV or cover letter buttons: the application goes by email with the CV
@@ -184,6 +185,19 @@ const GIPSY_HILL = [
   img("gipsy-hill-coolada", "01-coolada-pineapple", "4/5", "The COOLADA can beside a pineapple and a Piña Colada"),
   img("gipsy-hill-coolada", "02-coolada-sky", "4/5", "The COOLADA can against a blue sky"),
   img("gipsy-hill-coolada", "03-coolada-cans", "4/5", "Two COOLADA cans against a blue sky"),
+];
+
+/** Google Allo's Pride sticker set, 2017: the overview sheet (a transparent
+ *  cut-out) and four stickers. The project is archived from the public site,
+ *  so the section has no Project link; the files are public/work/its-all-love. */
+const GOOGLE = [
+  img(
+    "its-all-love",
+    "01-overview-01",
+    "1/1",
+    "The full 24-sticker Pride set for Google Allo, 2017",
+  ),
+  img("its-all-love", "04-hero-light", "1/1", "Four stickers from the set"),
 ];
 
 /** Three special editions on the new 2CV, homages to the old ones. Source
@@ -378,8 +392,8 @@ export default async function JacoberPage() {
   const { lightbox, stills } = createLightbox();
 
   // Registered in visual order, so the lightbox arrows follow the page: LA
-  // Pride, the 505, the packaging, then the Dakar and the other cars. Move
-  // these calls with the sections.
+  // Pride, the 505, the packaging, the Google stickers, then the Dakar and
+  // the other cars. Move these calls with the sections.
   // The Dakar section as two rows of three, in reading order: the two
   // illustrations and the reference photo, then the two Blender renders and
   // the flat livery drawing they were mapped from.
@@ -391,6 +405,7 @@ export default async function JacoberPage() {
   const piperStills = await stills(PIPER);
   const bombayStills = await stills(BOMBAY_BOTTLES);
   const gipsyStills = await stills(GIPSY_HILL);
+  const googleStills = await stills(GOOGLE);
   const dakarStills = await stills(dakarImages);
   const yamatoStack =
     yamato?.heroUnder && yamato.heroPair
@@ -673,6 +688,41 @@ export default async function JacoberPage() {
               collab. The brief was tropical vibes.
             </Blurb>
             <Skills items={["Can artwork", "Packaging", "Illustration"]} />
+          </Block>
+        </Section>
+
+        <Section>
+          <Block bold label="Google · Pride stickers">
+            <p className="type-label mb-4 text-ink-muted">
+              <span className="text-ink">Iconography · Illustration</span> · 24
+              stickers · Google Allo · 2017
+            </p>
+            <Row>
+              {/* The overview sheet is a transparent cut-out: contain it on
+                  the canvas, like the Piper tin above. */}
+              <LbTile
+                index={googleStills[0].lb}
+                label={googleStills[0].alt}
+                r={googleStills[0].r}
+                className="relative snap-center overflow-hidden rounded-frame bg-canvas"
+              >
+                <Image
+                  src={googleStills[0].src}
+                  alt={googleStills[0].alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-contain"
+                />
+              </LbTile>
+              <StillTile
+                still={googleStills[1]}
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            </Row>
+            <Blurb>
+              Twenty-four Pride stickers for Google Allo, all drawn to one
+              silhouette. The set won an Applied Arts Award in 2018.
+            </Blurb>
           </Block>
         </Section>
 
