@@ -631,8 +631,7 @@ export default async function WheelsPage() {
               James Junk, with whom I made a custom typeface, and worked with
               the client team and production partners. The system
               ran across wayfinding, signage, maps, stage graphics, vehicle
-              graphics, screens, wristbands and merch. The hard part was keeping
-              it consistent from a stage header down to a cap badge.
+              graphics, screens, wristbands and merch.
             </Blurb>
             <Skills
               items={[
@@ -642,7 +641,6 @@ export default async function WheelsPage() {
                 "Wayfinding",
                 "Stage and vehicle graphics",
                 "Merchandise",
-                "Consistency across applications",
               ]}
             />
           </Block>
