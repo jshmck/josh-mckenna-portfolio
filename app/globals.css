@@ -21,7 +21,7 @@
      instead - so for nav bar etc," 2026-09). The token stays as the seam
      so a future accent colour is a one-line swap. Red is retired too. */
   --color-brand: #30b7ff; /* primary path — hire / commission / wordmark */
-  --color-like: #ff3040; /* a liked heart — the Carwow page's Reel easter egg only */
+  --color-like: #ff3040; /* a liked heart — the Reel easter egg in the shared ad phones */
   --color-accent: var(--color-brand); /* was purple #ae88ff */
   --color-highlight: #ffb600; /* per-project accent wash */
 
@@ -377,16 +377,85 @@
   }
 }
 
-/* Gentle vertical bob — the 404 page's lost illustration. Pure CSS, so the
-   sitewide prefers-reduced-motion rule above neutralises it on its own;
-   no JS early-return needed. */
-@keyframes bob {
+/* The 404 page's car: crouch, hop, squash on landing, one smaller hop, rest.
+   Heights are a share of the car's own height, so the hop scales with it.
+   Rising segments ease out and falling ones ease in, which is what reads as
+   gravity. Pure CSS, so the sitewide prefers-reduced-motion rule above
+   neutralises it on its own and the car sits parked. */
+@keyframes car-hop {
   0%,
+  82%,
   100% {
-    transform: translateY(0);
+    transform: translateY(0) rotate(0deg) scale(1, 1);
   }
-  50% {
-    transform: translateY(-14px);
+  10% {
+    transform: translateY(0) rotate(0deg) scale(1.07, 0.89);
+    animation-timing-function: ease-in;
+  }
+  18% {
+    transform: translateY(-9%) rotate(2deg) scale(0.95, 1.07);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  32% {
+    transform: translateY(-28%) rotate(3deg) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  48% {
+    transform: translateY(0) rotate(0deg) scale(1.09, 0.87);
+    animation-timing-function: ease-out;
+  }
+  59% {
+    transform: translateY(-8%) rotate(-1.5deg) scale(0.98, 1.03);
+    animation-timing-function: ease-in;
+  }
+  69% {
+    transform: translateY(0) rotate(0deg) scale(1.035, 0.95);
+    animation-timing-function: ease-out;
+  }
+  76% {
+    transform: translateY(0) rotate(0deg) scale(0.99, 1.012);
+  }
+}
+
+/* The floor shadow under it, on the same beats and the same curves: small and
+   faint while the car is in the air, wide and dark as it lands. */
+@keyframes car-hop-shadow {
+  0%,
+  76%,
+  82%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  10% {
+    transform: scale(1.06);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  18% {
+    transform: scale(0.9);
+    opacity: 0.8;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  32% {
+    transform: scale(0.66);
+    opacity: 0.45;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  48% {
+    transform: scale(1.09);
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  59% {
+    transform: scale(0.9);
+    opacity: 0.8;
+    animation-timing-function: ease-in;
+  }
+  69% {
+    transform: scale(1.035);
+    opacity: 1;
+    animation-timing-function: ease-out;
   }
 }
 
@@ -733,7 +802,7 @@
   }
 }
 
-/* Carwow application page: a row of images that all share one height. On
+/* Application pages: a row of images that all share one height. On
    phones each is a fixed-height scroll item; from md the row fills its width
    and every item grows in proportion to its own aspect ratio, which is what
    makes the heights match. */
@@ -750,7 +819,7 @@
   }
 }
 
-/* The row on the private application pages (/lego, /koto, /carwow, /monzo).
+/* The row on the private application pages (/lego, /koto, /meta, /wheels).
    From md the items sit side by side at one shared height, like .height-row.
    On a phone it is a swipe carousel whose slides are each the full width of
    the column, at their own aspect ratio: the first image is its normal size

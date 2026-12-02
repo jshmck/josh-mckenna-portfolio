@@ -8,7 +8,7 @@ import {
   MOBELWAGEN_FORMATS,
   NOMAD_FORMATS,
   PhoneRow,
-} from "@/components/carwow/ad-phones";
+} from "@/components/ads/ad-phones";
 import { LbTile } from "@/components/koto/lightbox-tile";
 import {
   Block,

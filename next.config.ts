@@ -25,21 +25,12 @@ const nextConfig: NextConfig = {
   // /work/[slug] HTML routes under the same prefixes keep revalidating.
   async headers() {
     return [
-      // Private application page: keep it out of search (the page also sets
-      // robots in its metadata). The short URL is guessable, so this and the
-      // missing sitemap entry are all that keep it unlisted.
-      {
-        source: "/carwow",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
-      },
+      // Private application pages: keep them out of search (each page also
+      // sets robots in its metadata). The short URLs are guessable, so this
+      // and the missing sitemap entries are all that keep them unlisted.
       // Koto's page is its own thing: separate route, components and assets.
       {
         source: "/koto",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
-      },
-      // Monzo's page is its own thing too.
-      {
-        source: "/monzo",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
       },
       // And LEGO's.
@@ -118,7 +109,7 @@ const nextConfig: NextConfig = {
   // itself never touches the filesystem.
   //
   // The private application pages are the same story, second round: each of
-  // /koto, /carwow, /monzo, /lego and /wheels measures stills with sharp (lib/koto-
+  // /koto, /lego, /meta and /wheels measures stills with sharp (lib/koto-
   // lightbox.ts) by reading them from public/ at build time, and each was
   // tracing the whole ~202MB of public/ into its function. They prerender
   // static too, so none of it is needed at runtime.
@@ -126,8 +117,6 @@ const nextConfig: NextConfig = {
     "app/work/\\[slug\\]/opengraph-image": ["./public/**"],
     "app/work/\\[slug\\]/page": ["./public/**"],
     "app/koto/page": ["./public/**"],
-    "app/carwow/page": ["./public/**"],
-    "app/monzo/page": ["./public/**"],
     "app/lego/page": ["./public/**"],
     "app/meta/page": ["./public/**"],
     "app/wheels/page": ["./public/**"],
