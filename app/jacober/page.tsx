@@ -415,19 +415,18 @@ export default async function JacoberPage() {
             sentence never runs across the gap between the columns. */}
         <p className="type-lede mt-6 max-w-[60ch] text-ink xl:max-w-none xl:columns-2 xl:gap-x-8">
           I&apos;m a brand designer and illustrator in London. I studied
-          Automotive Design briefly at Coventry and then Illustration at
-          Falmouth, and I&apos;ve been freelance since 2014 for clients
-          including Apple, Instagram, Google and Levi&apos;s. Since 2024
-          I&apos;ve also been the graphic designer at Allied Wheel Components,
-          the aftermarket wheel company behind Nomad, Raceline and
+          Illustration at Falmouth, and I&apos;ve been freelance since 2014 for
+          clients including Apple, Instagram, Google and Levi&apos;s. Since
+          2024 I&apos;ve also been the graphic designer at Allied Wheel
+          Components, the aftermarket wheel company behind Nomad, Raceline and
           Möbelwagen.{" "}
           <span className="xl:block xl:break-before-column">
             I was creative lead on LA Pride 2024, developing a complete visual
             identity across logo, custom typography, wayfinding, stage screens
-            and wristbands. The hard part was keeping it consistent from a
-            stage header down to a cap badge. The rest of this page is the same
-            job at other sizes: a brand toolkit, packaging, illustration and
-            ads.
+            and wristbands. I worked closely with the printers on
+            Piper-Heidsieck&apos;s limited-edition Pride tin. I also
+            hand-painted fifty Bombay Sapphire bottles and drew the can for
+            Gipsy Hill&apos;s COOLADA.
           </span>
         </p>
 
@@ -491,8 +490,7 @@ export default async function JacoberPage() {
               James Junk, with whom I made a custom typeface, and worked with
               the client team and production partners. The system
               ran across wayfinding, signage, maps, stage graphics, vehicle
-              graphics, screens, wristbands and merch. The hard part was keeping
-              it consistent from a stage header down to a cap badge.
+              graphics, screens, wristbands and merch.
             </Blurb>
             <Skills
               items={[
@@ -502,7 +500,6 @@ export default async function JacoberPage() {
                 "Wayfinding",
                 "Stage and vehicle graphics",
                 "Merchandise",
-                "Consistency across applications",
               ]}
             />
           </Block>
