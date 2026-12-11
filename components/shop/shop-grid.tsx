@@ -61,6 +61,14 @@ export function ShopGrid() {
                   src: image?.url,
                 }}
                 sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                // Eager, not lazy: on a phone the grid is one column, so
+                // the lower posters sit several screens down and the
+                // browser's short lazy threshold left them unrequested
+                // until you'd nearly reached them — blank frames for ~1s
+                // after a quick scroll (measured on the live site, iPhone
+                // emulation). Eight ~40KB WebPs is a fair price; revisit
+                // if the catalogue grows past a couple of dozen.
+                loading="eager"
                 className={!buyable ? "opacity-40" : undefined}
               />
               {status && (
