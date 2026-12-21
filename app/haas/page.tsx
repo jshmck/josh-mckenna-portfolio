@@ -28,7 +28,7 @@ import { siteConfig } from "@/lib/site";
  * next.config.ts), not in the sitemap. A static site has no auth, so this is
  * "unlisted", not "secret".
  *
- * Livery first: the Cadillac F1 Speed Champions concept and the Brickyard
+ * Livery first: the Cadillac F1 livery concept and the Brickyard
  * Motorsport team (both drawn for a LEGO design task, so personal work, not
  * client work), then the Porsche 911 Dakar, the 505 Touring launch livery and
  * the Team Yamato Super-N, then LA Pride for the large-format and event
@@ -53,13 +53,12 @@ export const metadata: Metadata = {
 };
 
 const CADILLAC = [
-  img("cadillac-f1-lego", "01-wordmark-side", "16/9", "Cadillac F1 livery on the LEGO model, side view: an oversized LEGO wordmark across the black bodywork"),
-  img("cadillac-f1-lego", "02-wordmark-opposite", "16/9", "The opposite side of the wordmark livery, refitted to the different brick shapes, not mirrored"),
-  img("cadillac-f1-lego", "03-wordmark-top", "16/9", "The wordmark livery from above"),
-  img("cadillac-f1-lego", "04-wordmark-driver", "16/9", "The driver and helmet carrying the same graphics"),
-  img("cadillac-f1-lego", "05-waterfall-side", "16/9", "Second direction: the LEGO House waterfall colours building towards the rear of the black car"),
-  img("cadillac-f1-lego", "06-waterfall-opposite", "16/9", "The waterfall livery, opposite side"),
-  img("cadillac-f1-lego", "07-waterfall-top", "16/9", "The waterfall livery from above"),
+  img("cadillac-f1-lego", "01-wordmark-side", "16/9", "Cadillac F1 livery, side view: an oversized LEGO wordmark across the black bodywork, with the Cadillac script and sponsor logos"),
+  img("cadillac-f1-lego", "02-wordmark-opposite", "16/9", "The opposite side of the wordmark livery, with the wordmark and script refitted to the different bodywork, not mirrored"),
+  img("cadillac-f1-lego", "03-waterfall-side", "16/9", "Second direction, side view: LEGO House waterfall colours building towards the rear of the black car"),
+  img("cadillac-f1-lego", "04-waterfall-opposite", "16/9", "The waterfall livery, opposite side"),
+  img("cadillac-f1-lego", "05-wordmark-top", "16/9", "The wordmark livery from above"),
+  img("cadillac-f1-lego", "06-waterfall-top", "16/9", "The waterfall livery from above"),
 ];
 
 const BRICKYARD = [
@@ -431,39 +430,37 @@ export default async function HaasPage() {
         </div>
 
         <Section first>
-          <Block bold label="Cadillac F1 × LEGO Speed Champions · Concept">
+          <Block bold label="Cadillac F1 · Case study for LEGO">
             <p className="type-label mb-4 text-ink-muted">
-              <span className="text-ink">Livery design · Graphic design</span> · 2 Liveries · Both sides · Top view · Driver and helmet
+              <span className="text-ink">Livery design · Graphic design</span> · 2 Liveries · Both sides · Top views
             </p>
             <div className="space-y-3 md:space-y-5">
               <WideStill still={cadillacStills[0]} />
               <WideStill still={cadillacStills[1]} />
+              <WideStill still={cadillacStills[2]} />
+              <WideStill still={cadillacStills[3]} />
               <StillRow
-                stills={cadillacStills.slice(2, 4)}
+                stills={cadillacStills.slice(4, 6)}
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <WideStill still={cadillacStills[4]} />
-              <WideStill still={cadillacStills[5]} />
-              <WideStill still={cadillacStills[6]} />
             </div>
             <Blurb>
-              An original livery for a Cadillac F1 Speed Champions car,
-              drawn straight onto my own LEGO model instead of shrinking the
-              real car&apos;s artwork. The first direction splits an oversized
-              LEGO wordmark across three elements, with the letters adjusted
-              so they line up when assembled. The opposite side isn&apos;t a
-              mirror: I refitted the logos to the different element shapes,
-              then carried the graphics through to the driver and helmet. I
-              changed direction for the second livery, keeping Cadillac&apos;s
-              black base and bringing the LEGO House waterfall colours in
-              towards the rear as striped bricks.
+              An original livery for the Cadillac F1 car, from a LEGO design
+              task. The first direction is an oversized LEGO wordmark across
+              the black bodywork, with Cadillac&apos;s crest and script and the
+              sponsor logos in a clear hierarchy. The opposite side isn&apos;t
+              a mirror: I refitted the wordmark and the script to the
+              different bodywork, and checked both from above. I changed
+              direction for the second livery, keeping Cadillac&apos;s black
+              base and bringing the LEGO House waterfall colours in towards
+              the rear as coloured stripes.
             </Blurb>
-            <Skills items={["Livery design", "Sponsor hierarchy", "Logo placement", "Both-sides layouts", "Scaling artwork to the object", "Illustration"]} />
+            <Skills items={["Livery design", "Sponsor hierarchy", "Logo placement", "Both-sides layouts", "Top-view checks", "Illustration"]} />
           </Block>
         </Section>
 
         <Section>
-          <Block bold label="Brickyard Motorsport · Concept">
+          <Block bold label="Brickyard Motorsport · Case study for LEGO">
             <p className="type-label mb-4 text-ink-muted">
               <span className="text-ink">Brand identity · Livery design</span> · 2 Cars · Race suits · Sponsor logo
             </p>
