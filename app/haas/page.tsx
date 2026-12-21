@@ -430,7 +430,7 @@ export default async function HaasPage() {
         </div>
 
         <Section first>
-          <Block bold label="Cadillac F1 × LEGO · Concept">
+          <Block bold label="Cadillac F1 · Case study for LEGO">
             <p className="type-label mb-4 text-ink-muted">
               <span className="text-ink">Livery design · Graphic design</span> · 2 Liveries · Both sides · Top views
             </p>
@@ -460,7 +460,7 @@ export default async function HaasPage() {
         </Section>
 
         <Section>
-          <Block bold label="Brickyard Motorsport · Concept">
+          <Block bold label="Brickyard Motorsport · Case study for LEGO">
             <p className="type-label mb-4 text-ink-muted">
               <span className="text-ink">Brand identity · Livery design</span> · 2 Cars · Race suits · Sponsor logo
             </p>
